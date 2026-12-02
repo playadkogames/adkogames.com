@@ -12,6 +12,7 @@
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
+[id] { scroll-margin-top: 80px; }
 body {
   margin: 0;
   background: radial-gradient(1200px 600px at 50% -200px, #3a1440 0%, var(--bg) 60%) fixed, var(--bg);
@@ -30,6 +31,18 @@ img, video { max-width: 100%; display: block; }
 .top nav { display: flex; gap: 20px; flex-wrap: wrap; }
 .top nav a { color: var(--muted); text-decoration: none; font-weight: 700; font-size: 15px; }
 .top nav a:hover { color: var(--text); }
+.top nav { align-items: center; }
+/* Games dropdown */
+.dd { position: relative; }
+.dd summary { list-style: none; cursor: pointer; color: var(--muted); font-weight: 700; font-size: 15px; white-space: nowrap; }
+.dd summary::-webkit-details-marker { display: none; }
+.dd summary::after { content: " \25BE"; font-size: .8em; }
+.dd[open] summary, .dd summary:hover { color: var(--text); }
+.dd-menu { position: absolute; top: calc(100% + 14px); left: -14px; min-width: 220px; display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 8px; box-shadow: 0 14px 30px rgba(0,0,0,.45); }
+.top nav .dd-menu a { padding: 9px 12px; border-radius: 9px; color: var(--text); font-size: 15px; white-space: nowrap; }
+.top nav .dd-menu a:hover { background: rgba(255,140,198,.12); }
+.dd-menu .grp { font-size: 12px; color: var(--muted); padding: 8px 12px 2px; font-weight: 700; }
+.top nav .dd-menu a.dd-all { border-top: 1px solid var(--line); margin-top: 4px; color: var(--muted); }
 
 /* buttons */
 .btns { display: flex; flex-wrap: wrap; gap: 12px; }
@@ -93,14 +106,21 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 18px; justify-content: space
 @media (max-width: 640px) {
   section { padding: 52px 0; }
   .top nav { gap: 10px; flex-wrap: nowrap; }
-  .top nav a { font-size: 12.5px; white-space: nowrap; }
+  .top nav a, .dd summary { font-size: 12.5px; white-space: nowrap; }
   .brand { font-size: 19px; white-space: nowrap; }
   .top .wrap { gap: 10px; }
   .top nav a.hide-sm, .top nav .hide-sm { display: none; }
+  .dd-menu { position: fixed; top: 60px; left: 16px; right: 16px; min-width: 0; }
   .btn { width: 100%; text-align: center; }
 }
-@media (max-width: 359px) {
-  .top nav a[href="/#games"], .top nav a[href="#games"] { display: none; }
+@media (max-width: 430px) {
+  .top nav a.nav-music { display: none; }
+}
+@media (max-width: 379px) {
+  .brand { font-size: 16px; }
+  .top .wrap { gap: 8px; }
+  .top nav { gap: 8px; }
+  .top nav a, .dd summary { font-size: 11.5px; }
 }
 
 /* Follow us row */
