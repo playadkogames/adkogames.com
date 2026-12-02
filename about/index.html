@@ -26,12 +26,20 @@
     <div class="wrap">
       <a class="brand" href="/">ADKO <span>Games</span></a>
       <nav>
-        <a href="/">Home</a>
-        <a href="/#games">Games</a>
-        <a href="/super-style-volley/"><span class="hide-sm">Super Style </span>Volley</a>
-        <a href="/starlit-hearts/">Starlit<span class="hide-sm"> Hearts</span></a>
-        <a class="hide-sm" href="/about/">About</a>
+        <details class="dd"><summary>Games</summary><div class="dd-menu">
+          <span class="grp">Super Style Brand</span>
+          <a href="/super-style-chess/">Super Style Chess</a>
+          <a href="/super-style-volley/">Super Style Volley</a>
+          <a href="/super-style-learning/">Super Style Explorers</a>
+          <span class="grp">Also from ADKO</span>
+          <a href="/ufo-ko/">UFO.KO</a>
+          <a href="/starlit-hearts/">Starlit Hearts</a>
+        </div></details>
+        <a href="/#super-style-brand">Super Style Brand</a>
+        <a class="nav-music" href="/music/">Music</a>
+        <a href="/about/">About</a>
       </nav>
+      <script>document.addEventListener('click',function(e){document.querySelectorAll('details.dd[open]').forEach(function(d){if(!d.contains(e.target))d.removeAttribute('open')})})</script>
     </div>
   </header>
 
@@ -52,11 +60,17 @@
         </div>
       </div>
 
-      <h2>Our games</h2>
-      <p><a href="/super-style-volley/">Super Style Volley</a> - pong, but with cards. Free demo out now.<br>
-      <a href="/super-style-chess/">Super Style Chess</a> - classic chess meets hero collection.<br>
-      <a href="/ufo-ko/">UFO.KO</a> - a silly eat-or-be-eaten UFO battle royale.<br>
-      <a href="/starlit-hearts/">Starlit Hearts: Idle Star Collector</a> - a cozy idle dating sim among the stars.</p>
+      <h2 id="super-style-brand">The Super Style Brand</h2>
+      <p>Super Style is our main brand. ADKO Games is the studio behind it. Every Super Style game shares the same bold heroes, bright worlds and fun-first style.</p>
+      <p><a href="/super-style-chess/">Super Style Chess</a> - classic chess meets hero collection.<br>
+      <a href="/super-style-volley/">Super Style Volley</a> - pong, but with cards. Free demo out now.<br>
+      <a href="/super-style-learning/">Super Style Learning</a> - our learning program for kids. First game: Super Style Explorers, coming soon. Chess is a great learning game too.<br>
+      <a href="https://superstylechess.com/shop/" target="_blank" rel="noopener">Super Style merch</a> - tees, hoodies and more.</p>
+
+      <h2>More from ADKO Games</h2>
+      <p><a href="/ufo-ko/">UFO.KO</a> - a silly eat-or-be-eaten UFO battle royale.<br>
+      <a href="/starlit-hearts/">Starlit Hearts: Idle Star Collector</a> - a cozy idle dating sim among the stars.<br>
+      <a href="/music/">ADKO Music</a> - the original music behind our games.</p>
 
       <h2>Join us</h2>
       <p>Play our games, join a playtest, tell us what you think, and share them with your friends and the community. That's how every update gets better.</p>
