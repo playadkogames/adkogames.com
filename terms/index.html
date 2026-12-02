@@ -22,12 +22,20 @@
     <div class="wrap">
       <a class="brand" href="/">ADKO <span>Games</span></a>
       <nav>
-        <a href="/">Home</a>
-        <a href="/#games">Games</a>
-        <a href="/super-style-volley/"><span class="hide-sm">Super Style </span>Volley</a>
-        <a href="/starlit-hearts/">Starlit<span class="hide-sm"> Hearts</span></a>
-        <a class="hide-sm" href="/about/">About</a>
+        <details class="dd"><summary>Games</summary><div class="dd-menu">
+          <span class="grp">Super Style Brand</span>
+          <a href="/super-style-chess/">Super Style Chess</a>
+          <a href="/super-style-volley/">Super Style Volley</a>
+          <a href="/super-style-learning/">Super Style Explorers</a>
+          <span class="grp">Also from ADKO</span>
+          <a href="/ufo-ko/">UFO.KO</a>
+          <a href="/starlit-hearts/">Starlit Hearts</a>
+        </div></details>
+        <a href="/#super-style-brand">Super Style Brand</a>
+        <a class="nav-music" href="/music/">Music</a>
+        <a href="/about/">About</a>
       </nav>
+      <script>document.addEventListener('click',function(e){document.querySelectorAll('details.dd[open]').forEach(function(d){if(!d.contains(e.target))d.removeAttribute('open')})})</script>
     </div>
   </header>
 
