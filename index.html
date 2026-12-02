@@ -11,162 +11,273 @@
 </script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ADKO Games</title>
-  <meta name="description" content="ADKO Games is an independent game studio. Home of Super Style Volley - pong, but with cards.">
-  <meta property="og:title" content="ADKO Games">
-  <meta property="og:description" content="Independent game studio. Home of Super Style Volley - pong, but with cards.">
+  <title>ADKO Games - home of the Super Style Brand</title>
+  <meta name="description" content="ADKO Games is the independent studio behind the Super Style Brand: Super Style Chess, Super Style Volley and Super Style Learning.">
+  <meta property="og:title" content="ADKO Games - home of the Super Style Brand">
+  <meta property="og:description" content="The independent studio behind Super Style Chess, Super Style Volley and Super Style Learning.">
   <meta property="og:image" content="https://adkogames.com/super-style-volley/img/banner.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;600;700&family=Luckiest+Guy&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #10261c;      /* deep forest: text, studio */
+      --paper: #ffffff;
+      --blush: #e8f5ee;    /* light green square */
+      --pink: #0f7a4f;     /* Super Style chess green */
+      --red: #e0201c;      /* Volley red */
+      --sun: #ffc21a;      /* buttons */
+      --muted: #4f6458;
+      --rule: #d9e8df;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    [id] { scroll-margin-top: 76px; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 400 17px/1.6 "Figtree", system-ui, sans-serif; }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; }
+    a:focus-visible, summary:focus-visible { outline: 3px solid var(--pink); outline-offset: 3px; border-radius: 6px; }
+    .wrap { width: min(1160px, 100% - 32px); margin-inline: auto; }
+    h1, h2, h3 { font-family: "Bricolage Grotesque", sans-serif; letter-spacing: -.02em; line-height: 1.05; margin: 0; }
+
+    /* header */
+    .top { position: sticky; top: 0; z-index: 10; background: rgba(255,255,255,.92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--rule); }
+    .top .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 12px; }
+    .logo { font: 800 22px/1 "Bricolage Grotesque", sans-serif; letter-spacing: -.03em; text-decoration: none; white-space: nowrap; }
+    .logo small { font: 600 13px "Figtree", sans-serif; color: var(--muted); letter-spacing: 0; margin-left: 4px; }
+    nav { display: flex; align-items: center; gap: 22px; }
+    nav > a, nav summary { font-weight: 700; font-size: 15px; text-decoration: none; color: var(--ink); white-space: nowrap; cursor: pointer; }
+    nav > a:hover, nav summary:hover { color: var(--pink); }
+    .dd { position: relative; }
+    .dd summary { list-style: none; }
+    .dd summary::-webkit-details-marker { display: none; }
+    .dd summary::after { content: " \25BE"; font-size: .75em; }
+    .dd-menu { position: absolute; top: calc(100% + 14px); left: -16px; width: 250px; background: #fff; border: 1px solid var(--rule); border-radius: 12px; padding: 8px; box-shadow: 0 18px 40px rgba(16,38,28,.14); display: grid; }
+    .dd-menu a { padding: 9px 12px; border-radius: 8px; text-decoration: none; font-weight: 600; }
+    .dd-menu a:hover { background: var(--blush); }
+    .dd-menu .grp { font-size: 13px; color: var(--muted); padding: 8px 12px 2px; }
+
+    /* hero */
+    .hero { padding: 64px 0 56px; }
+    .hero .wrap { display: grid; grid-template-columns: 1.05fr 1fr; gap: 48px; align-items: center; }
+    .hero p.kicker { color: var(--muted); font-weight: 600; margin: 0 0 14px; }
+    .hero h1 { font-size: clamp(44px, 6.4vw, 84px); font-weight: 800; }
+    .hero p.lead { font-size: clamp(18px, 1.8vw, 21px); color: var(--muted); max-width: 34em; margin: 20px 0 28px; }
+    .btns { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn { display: inline-block; padding: 14px 24px; border-radius: 10px; font-weight: 700; text-decoration: none; font-size: 16px; }
+    .btn.main { background: var(--ink); color: #fff; }
+    .btn.main:hover { background: var(--pink); }
+    .btn.line { border: 2px solid var(--ink); }
+    .btn.line:hover { border-color: var(--pink); color: var(--pink); }
+    .hero-art { position: relative; border-radius: 18px; overflow: hidden; aspect-ratio: 16/9; background: #000; }
+    .hero-art img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; }
+    /* checker strip ties the art to the brand board below */
+    .hero-art::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 22px;
+      background: conic-gradient(rgba(255,255,255,.0) 25%, #fff 0 50%, rgba(255,255,255,0) 0 75%, #fff 0) 0 0 / 44px 44px, linear-gradient(90deg,#ff4fa0,#8a5cff,#2f7bff,#0f7a4f); }
+
+    /* Super Style board: the one bold moment */
+    .brand { background: var(--pink); color: #fff; padding: 64px 0 72px; }
+    .brand .strip { margin: 0 0 34px; border-radius: 16px; overflow: hidden; border: 6px solid #fff; aspect-ratio: 1800/625; }
+    .brand .strip img { width: 100%; height: 100%; object-fit: cover; }
+    .brand .mark { font: 400 clamp(58px, 12.5vw, 168px)/.86 "Luckiest Guy", sans-serif; letter-spacing: .01em; margin: 0; color: #fff; text-shadow: 0 6px 0 #0a4f34; }
+    .brand .intro { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 18px 40px; margin-bottom: 34px; }
+    .brand .intro p { max-width: 30em; margin: 0; font-size: 18px; }
+    .board { display: grid; grid-template-columns: repeat(4, 1fr); border: 6px solid #fff; border-radius: 20px; overflow: hidden; }
+    .sq { aspect-ratio: 1 / 1.08; padding: 22px; display: flex; flex-direction: column; text-decoration: none; position: relative; overflow: hidden; }
+    .sq:nth-child(odd) { background: #fff; color: var(--ink); }
+    .sq:nth-child(even) { background: var(--blush); color: var(--ink); }
+    .sq h3 { font: 400 clamp(24px, 2.4vw, 32px)/1 "Luckiest Guy", sans-serif; letter-spacing: .01em; color: var(--pink); }
+    .sq p { margin: 8px 0 0; font-size: 15px; color: var(--muted); max-width: 22em; position: relative; z-index: 1; }
+    .sq .go { margin-top: auto; font-weight: 700; position: relative; z-index: 1; }
+    .sq:hover .go { color: var(--pink); }
+    .sq .glyph { position: absolute; right: -6px; bottom: -18px; font-size: 170px; line-height: 1; color: rgba(15,122,79,.12); pointer-events: none; }
+    .sq .shot { display: block; margin: 14px -22px -22px; height: 42%; flex: none; }
+    .sq .shot img { width: 100%; height: 100%; object-fit: cover; object-position: 25% 30%; }
+    
+    .sq .tag { display: inline-block; font-size: 13px; font-weight: 700; color: var(--ink); background: var(--sun); border-radius: 6px; padding: 2px 8px; margin-top: 10px; align-self: flex-start; }
+
+    /* also from ADKO: plain rows, not cards */
+    .more { padding: 72px 0 40px; }
+    .more h2, .studio h2 { font-size: clamp(30px, 3.6vw, 44px); font-weight: 800; }
+    .rows { margin-top: 24px; border-top: 2px solid var(--ink); }
+    .row { display: grid; grid-template-columns: 220px 1fr auto; gap: 24px; align-items: center; padding: 20px 0; border-bottom: 1px solid var(--rule); text-decoration: none; }
+    .row strong { font: 700 22px/1.2 "Bricolage Grotesque", sans-serif; }
+    .row span { color: var(--muted); }
+    .row em { font-style: normal; font-weight: 700; white-space: nowrap; }
+    .row:hover strong, .row:hover em { color: var(--pink); }
+
+    /* studio */
+    .studio { padding: 48px 0 80px; }
+    .studio .wrap { display: grid; grid-template-columns: 200px 1fr; gap: 36px; align-items: center; }
+    .studio img { width: 200px; aspect-ratio: 4/5; object-fit: cover; object-position: 50% 30%; border-radius: 16px; }
+    .studio p { color: var(--muted); max-width: 38em; }
+
+    footer { background: var(--ink); color: #e3f1e9; padding: 36px 0; font-size: 14px; }
+    footer .wrap { display: flex; flex-wrap: wrap; gap: 14px 28px; justify-content: space-between; }
+    footer a { color: #fff; }
+    footer .tm { flex-basis: 100%; color: #a9c4b5; font-size: 13px; }
+
+    @media (max-width: 900px) {
+      .hero .wrap { grid-template-columns: 1fr; gap: 32px; }
+      .board { grid-template-columns: repeat(2, 1fr); }
+      .sq:nth-child(3) { background: var(--blush); } .sq:nth-child(4) { background: #fff; }
+    }
+    @media (max-width: 640px) {
+      .page { box-shadow: none; }
+      .logo small { display: none; }
+      nav { gap: 12px; } nav > a, nav summary { font-size: 13px; }
+      nav .opt { display: none; }
+      .dd-menu { position: fixed; top: 60px; left: 16px; right: 16px; width: auto; }
+      .hero { padding: 40px 0; }
+      .btn { flex: 1 1 100%; text-align: center; }
+      .board { grid-template-columns: 1fr; border-width: 4px; }
+      .sq { aspect-ratio: auto; min-height: 210px; }
+      .sq.has-shot { min-height: 380px; } .sq.has-shot .shot { height: 170px; }
+      .brand .strip { border-width: 4px; }
+      .sq:nth-child(odd) { background: #fff; } .sq:nth-child(even) { background: var(--blush); }
+      .row { grid-template-columns: 1fr; gap: 4px; }
+      .studio .wrap { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 370px) { .logo { font-size: 19px; } nav { gap: 9px; } nav > a, nav summary { font-size: 12px; } }
+
+    /* checker system: one pattern, four colorways */
+    :root { --cell: 28px; }
+    .chk { --c: #0f7a4f; background-image: conic-gradient(var(--c) 25%, transparent 0 50%, var(--c) 0 75%, transparent 0); background-size: calc(var(--cell)*2) calc(var(--cell)*2); }
+    .c-pink { --c: #ff4fa0; } .c-bw { --c: #10261c; } .c-blue { --c: #2f7bff; } .c-green { --c: #0f7a4f; }
+    /* page sides: gradient checker, page column floats in the middle */
+    body { background:
+      conic-gradient(rgba(255,255,255,.82) 25%, rgba(255,255,255,.55) 0 50%, rgba(255,255,255,.82) 0 75%, rgba(255,255,255,.55) 0) 0 0 / 56px 56px,
+      linear-gradient(180deg, #ff4fa0 0%, #8a5cff 30%, #2f7bff 55%, #0f7a4f 80%, #10261c 100%); }
+    .page { max-width: 1180px; margin: 0 auto; background: #fff; box-shadow: 0 0 70px 50px #fff; }
+    .page .wrap { width: min(1060px, 100% - 32px); }
+    .top { max-width: 1180px; margin: 0 auto; }
+    /* brand band: gradient behind a soft checker */
+    .brand { background:
+      conic-gradient(rgba(255,255,255,.10) 25%, transparent 0 50%, rgba(255,255,255,.10) 0 75%, transparent 0) 0 0 / 64px 64px,
+      linear-gradient(120deg, #ff4fa0 0%, #8a5cff 45%, #2f7bff 70%, #0f7a4f 100%) !important; }
+    .brand .mark { text-shadow: 0 6px 0 rgba(16,38,28,.35); }
+    /* each square wears its own colorway as a checker header */
+    .sq { padding-top: 0 !important; background: #fff !important; aspect-ratio: auto; min-height: 400px; }
+    .sq .shot { height: 150px; }
+    .sq .band { display: block; flex: none; height: 56px; margin: 0 -22px 18px; position: relative; }
+    .sq .band::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(255,255,255,0) 40%, #fff); }
+    .sq.k-pink h3 { color: #e0388a; } .sq.k-bw h3 { color: #10261c; } .sq.k-blue h3 { color: #2463d6; } .sq.k-green h3 { color: #0f7a4f; }
+    .board { border-color: rgba(255,255,255,.9); gap: 6px; background: rgba(255,255,255,.9); }
+  </style>
 </head>
 <body>
+<div class="page">
   <header class="top">
     <div class="wrap">
-      <a class="brand" href="/">ADKO <span>Games</span></a>
+      <a class="logo" href="/">ADKO Games<small>studio</small></a>
       <nav>
-        <a href="#games">Games</a>
-        <a href="/music/">Music</a>
-        <a href="/super-style-volley/"><span class="hide-sm">Super Style </span>Volley</a>
-        <a href="/starlit-hearts/">Starlit<span class="hide-sm"> Hearts</span></a>
-        <a class="hide-sm" href="/about/">About</a>
+        <details class="dd"><summary>Games</summary><div class="dd-menu">
+          <span class="grp">Super Style Brand</span>
+          <a href="/super-style-chess/">Super Style Chess</a>
+          <a href="/super-style-volley/">Super Style Volley</a>
+          <a href="/super-style-learning/">Super Style Explorers</a>
+          <span class="grp">Also from ADKO</span>
+          <a href="/ufo-ko/">UFO.KO</a>
+          <a href="/starlit-hearts/">Starlit Hearts</a>
+        </div></details>
+        <a href="#super-style-brand">Super Style Brand</a>
+        <a class="opt" href="/music/">Music</a>
+        <a href="/about/">About</a>
       </nav>
+      <script>document.addEventListener('click',function(e){document.querySelectorAll('details.dd[open]').forEach(function(d){if(!d.contains(e.target))d.removeAttribute('open')})})</script>
     </div>
   </header>
 
-  <section>
-    <div class="wrap">
-      <p class="eyebrow">Independent games, music and entertainment</p>
-      <h1>Fun first. Style always.</h1>
-      <p class="lead">ADKO Games makes bright, fast games you can pick up in seconds and keep playing for weeks. Super Style Volley's free demo is out now - play it in your browser.</p>
-      <div class="btns" style="margin-top:24px">
-        <a class="btn primary" href="/super-style-volley/">Meet Super Style Volley</a>
-        <a class="btn ghost" href="https://forms.gle/pDdn73do8j5i7dEXA" target="_blank" rel="noopener">Sign up for playtests</a>
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div>
+          <p class="kicker">ADKO Games, an independent studio since 2021</p>
+          <h1>We make Super Style.</h1>
+          <p class="lead">Super Style is our family of games, learning and merch: Super Style Chess, Super Style Volley and Super Style Learning. Bold heroes, bright worlds, and games you can pick up in seconds.</p>
+          <div class="btns">
+            <a class="btn main" href="#super-style-brand">Explore Super Style</a>
+            <a class="btn line" href="https://forms.gle/pDdn73do8j5i7dEXA" target="_blank" rel="noopener">Join a playtest</a>
+          </div>
+        </div>
+        <div class="hero-art"><img src="/super-style-volley/img/banner.jpg" alt="Super Style Volley: the chef girl and the vampire knight Boris"></div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section id="games">
-    <div class="wrap">
-      <h2>Our games</h2>
-      <div class="grid two" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))">
-        <article class="card game-card">
-          <a href="/super-style-volley/"><img src="/super-style-volley/img/banner.jpg" alt="Super Style Volley: the chef girl and the vampire knight Boris" loading="lazy" style="object-fit:contain;background:#000"></a>
-          <div class="pad">
-            <p class="eyebrow">Early access open on iPhone and Android</p>
+    <section class="brand" id="super-style-brand">
+      <div class="wrap">
+        <div class="intro">
+          <h2 class="mark">Super<br>Style</h2>
+          <p>It started with chess and grew into a whole family. Every Super Style game shares the same heroes, worlds and fun-first style.</p>
+        </div>
+        <div class="strip"><img src="/img/ssc-chess-hero.jpg" alt="Two Super Style hero armies face off on a 3D chessboard" loading="lazy"></div>
+        <div class="board">
+          <a class="sq k-bw has-shot" href="/super-style-chess/">
+            <span class="band chk c-bw" aria-hidden="true"></span>
+            <h3>Super Style Chess</h3>
+            <p>Where it all began: classic chess meets hero collection. Great for learning, too.</p>
+            <span class="go">See the game</span>
+            <span class="shot"><img src="/img/ssc-chess-army.jpg" alt="" loading="lazy" style="object-position:50% 50%"></span>
+          </a>
+          <a class="sq k-pink has-shot" href="/super-style-volley/">
+            <span class="band chk c-pink" aria-hidden="true"></span>
             <h3>Super Style Volley</h3>
-            <p>Pong... but with cards. Your side plays itself - you cast the cards that freeze, slow and outplay the other side.</p>
-            <div class="btns">
-              <a class="btn primary" href="https://testflight.apple.com/join/9PjtPrw9" target="_blank" rel="noopener">Get it on iPhone</a>
-              <a class="btn primary" href="https://play.google.com/apps/testing/com.adkogames.superstylevolley" target="_blank" rel="noopener">Get it on Android</a>
-            </div>
-            <p style="color:var(--muted);font-size:14px;margin:10px 0 14px">Android: sign in with Google, then tap "Become a tester".</p>
-            <div class="btns">
-              <a class="btn secondary" href="/super-style-volley/">See the game</a>
-              <a class="btn ghost" href="https://adkogames.itch.io/super-style-volley" target="_blank" rel="noopener">Play the free demo</a>
-            </div>
-          </div>
-        </article>
-        <article class="card game-card">
-          <a href="/starlit-hearts/"><img src="/starlit-hearts/img/website-images/home-card/starlit-card.jpg" alt="Starlit Hearts art: Hana stargazing" loading="lazy"></a>
-          <div class="pad">
-            <p class="eyebrow">In development</p>
-            <h3>✨ Starlit Hearts: Idle Star Collector</h3>
-            <p>A cozy idle dating sim. Fly your starship between the stars, collect Stardust, and help nine lonely girls remember they once loved you.</p>
-            <div class="btns"><a class="btn secondary" href="/starlit-hearts/">See the game</a></div>
-          </div>
-        </article>
-        <article class="card">
-          <div class="pad">
-            <p class="eyebrow">Coming soon</p>
-            <h3>🛸 UFO.KO</h3>
-            <p>Eat or be eaten. Beam up everything to grow your UFO, grab power-ups and swallow smaller players in a silly battle royale.</p>
-            <div class="btns"><a class="btn secondary" href="/ufo-ko/">See the game</a></div>
-          </div>
-        </article>
-        <article class="card">
-          <div class="pad">
-            <p class="eyebrow">In development</p>
-            <h3>♟️ Super Style Chess</h3>
-            <p>Classic chess meets hero collection. Pick a hero for every piece, from pawn to king.</p>
-            <div class="btns"><a class="btn secondary" href="/super-style-chess/">See the game</a></div>
-          </div>
-        </article>
-        <article class="card game-card">
-          <a href="/super-style-learning/"><img src="/super-style-volley/img/hero.jpg" alt="Super Style heroes in the Candy world" loading="lazy"></a>
-          <div class="pad">
-            <p class="eyebrow">Coming soon &middot; Announced Nov 28, 2026</p>
-            <h3>📚 Super Style Learning</h3>
-            <p>A new family of learning adventure games for kids, set in the Super Style universe. First series: Super Style Explorers, one game for each school grade.</p>
-            <div class="btns"><a class="btn secondary" href="/super-style-learning/">Learn more</a></div>
-          </div>
-        </article>
+            <p>Pong... but with cards.</p>
+            <span class="tag">Early access</span>
+            <span class="go">See the game</span>
+            <span class="shot"><img src="/super-style-volley/img/shot1.jpg" alt="" loading="lazy" style="object-position:50% 50%"></span>
+          </a>
+          <a class="sq k-blue" href="/super-style-learning/">
+            <span class="band chk c-blue" aria-hidden="true"></span>
+            <h3>Super Style Learning</h3>
+            <p>Learning adventures for kids. First game: Super Style Explorers.</p>
+            <span class="tag">Coming soon</span>
+            <span class="glyph" aria-hidden="true">&#9998;</span>
+            <span class="go">Learn more</span>
+          </a>
+          <a class="sq k-green" href="https://superstylechess.com/shop/" target="_blank" rel="noopener">
+            <span class="band chk c-green" aria-hidden="true"></span>
+            <h3>Super Style Merch</h3>
+            <p>Tees, hoodies and more with your favorite heroes.</p>
+            <span class="glyph" aria-hidden="true">&#9733;</span>
+            <span class="go">Shop merch</span>
+          </a>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section id="music" class="band">
-    <div class="wrap">
-      <h2>ADKO Music</h2>
-      <p class="lead" style="margin-inline:auto">We make, own and release our own music, from Checkmate, the band from Super Style Chess, to the artists behind our game soundtracks.</p>
-      <div class="btns">
-        <a class="btn primary" href="/music/">Meet our artists</a>
-        <a class="btn ghost" href="https://open.spotify.com/artist/0UQdJrSfD6rQnSbA3TDjdr" target="_blank" rel="noopener">Checkmate on Spotify</a>
+    <section class="more">
+      <div class="wrap">
+        <h2>Also from ADKO Games</h2>
+        <div class="rows">
+          <a class="row" href="/ufo-ko/"><strong>UFO.KO</strong><span>A silly eat-or-be-eaten UFO battle royale.</span><em>Coming soon</em></a>
+          <a class="row" href="/starlit-hearts/"><strong>Starlit Hearts</strong><span>A cozy idle dating sim among the stars.</span><em>In development</em></a>
+          <a class="row" href="/music/"><strong>ADKO Music</strong><span>The original music behind our games, on Spotify.</span><em>Listen</em></a>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section id="about">
-    <div class="wrap">
-      <h2>About ADKO Games</h2>
-      <p class="lead">We build games for fun, for the players. Come play with us, tell us what you think, and share our games with the community.</p>
-      <div class="btns" style="margin-top:18px"><a class="btn ghost" href="/about/">More about us</a></div>
-    </div>
-  </section>
-
-  <section id="follow">
-    <div class="wrap">
-      <h2>Follow ADKO Games</h2>
-      <p class="lead">New clips, matches and behind-the-scenes, every day.</p>
-      <div class="follow">
-        <a href="https://www.tiktok.com/@adkogames" target="_blank" rel="noopener">TikTok</a>
-        <a href="https://www.instagram.com/adkogames/" target="_blank" rel="noopener">Instagram</a>
-        <a href="https://www.youtube.com/channel/UCZbUXDJehwjDRkcNYayAfHQ" target="_blank" rel="noopener">YouTube</a>
-        <a href="https://www.facebook.com/109093851333271" target="_blank" rel="noopener">Facebook</a>
-        <a href="https://x.com/PlayADKOGames" target="_blank" rel="noopener">X</a>
-        <a href="https://adkogames.itch.io" target="_blank" rel="noopener">itch.io</a>
-        <a href="https://ko-fi.com/adkogames" target="_blank" rel="noopener">Ko-fi (tip us)</a>
+    <section class="studio">
+      <div class="wrap">
+        <img src="/about/DSC_0044%20Detailed.jpg" alt="Anatoliy, founder of ADKO Games" loading="lazy">
+        <div>
+          <h2>A small studio with a big style</h2>
+          <p>ADKO Games was started in 2021 by Anatoliy, who dreams up the concepts, writes the stories and makes the music. ADKO Games is owned and operated by Anatoliy LLC.</p>
+          <div class="btns"><a class="btn line" href="/about/">About the studio</a></div>
+        </div>
       </div>
-    </div>
-  </section>
-
-  <section class="band">
-    <div class="wrap">
-      <h2>Hear first. Play first.</h2>
-      <p class="lead" style="margin-inline:auto">Sign up once and pick the games you want to test. We'll email you when there's something new to play.</p>
-      <div class="btns">
-        <a class="btn primary" href="https://forms.gle/pDdn73do8j5i7dEXA" target="_blank" rel="noopener">Sign up for playtests</a>
-      </div>
-    </div>
-  </section>
+    </section>
+  </main>
 
   <footer>
     <div class="wrap">
-      <span>&copy; <span id="y">2026</span> Anatoliy LLC (ADKO Games) &middot; <a href="/about/">About</a> &middot; <a href="/consulting/">Consulting</a> &middot; <a href="/support/">Support us</a> &middot; <a href="/privacy/">Privacy</a> &middot; <a href="/terms/">Terms</a></span>
-      <nav class="social" aria-label="Social links">
-        <a href="https://www.tiktok.com/@adkogames" target="_blank" rel="noopener">TikTok</a>
-        <a href="https://www.instagram.com/adkogames/" target="_blank" rel="noopener">Instagram</a>
-        <a href="https://www.youtube.com/channel/UCZbUXDJehwjDRkcNYayAfHQ" target="_blank" rel="noopener">YouTube</a>
-        <a href="https://www.facebook.com/109093851333271" target="_blank" rel="noopener">Facebook</a>
-        <a href="https://x.com/PlayADKOGames" target="_blank" rel="noopener">X</a>
-        <a href="https://adkogames.itch.io" target="_blank" rel="noopener">itch.io</a>
-        <a href="https://ko-fi.com/adkogames" target="_blank" rel="noopener">Ko-fi (tip us)</a>
-      </nav>
+      <span>&copy; 2026 Anatoliy LLC (ADKO Games)</span>
+      <span><a href="/about/">About</a> &nbsp; <a href="/consulting/">Consulting</a> &nbsp; <a href="/support/">Support us</a> &nbsp; <a href="/privacy/">Privacy</a> &nbsp; <a href="/terms/">Terms</a></span>
+      <span class="social"><a href="https://www.tiktok.com/@adkogames" target="_blank" rel="noopener">TikTok</a> &nbsp; <a href="https://www.instagram.com/adkogames/" target="_blank" rel="noopener">Instagram</a> &nbsp; <a href="https://www.youtube.com/channel/UCZbUXDJehwjDRkcNYayAfHQ" target="_blank" rel="noopener">YouTube</a> &nbsp; <a href="https://www.facebook.com/109093851333271" target="_blank" rel="noopener">Facebook</a> &nbsp; <a href="https://x.com/PlayADKOGames" target="_blank" rel="noopener">X</a> &nbsp; <a href="https://adkogames.itch.io" target="_blank" rel="noopener">itch.io</a> &nbsp; <a href="https://ko-fi.com/adkogames" target="_blank" rel="noopener">Ko-fi (tip us)</a></span>
+      <span class="tm">Super Style, Super Style Chess, Super Style Volley, Super Style Learning, Super Style Explorers and Learn Landers are trademarks of Anatoliy LLC (ADKO Games).</span>
     </div>
-    <div class="wrap" style="margin-top:14px;font-size:13px">Super Style, Super Style Chess, Super Style Volley, Super Style Learning, Super Style Explorers and Learn Landers are trademarks of Anatoliy LLC (ADKO Games).</div>
   </footer>
-  <script>document.getElementById('y').textContent = new Date().getFullYear();</script>
+</div>
   <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "abee5f40da4d4aecb4408374ab8580bf"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
